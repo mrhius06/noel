@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎄 Chuyến Xe Noel 2026 — Quà Giáng Sinh Đặc Biệt</title>
+
+  <!-- Google Fonts with full Vietnamese diacritics support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       CONFIGURABLE THEME VARIABLES
+       ============================================================ */
+    :root {
+      --sky-top: #030812;
+      --sky-mid: #09182e;
+      --sky-bot: #0f2a47;
+      --gold-light: #fff3b0;
+      --gold-mid: #ffd700;
+      --gold-dark: #c99700;
+      --ruby-light: #ff4d6d;
+      --ruby-mid: #c9184a;
+      --ruby-dark: #6b0822;
+      --font-script: 'Great Vibes', cursive;
+      --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      color: #fff;
+      font-family: var(--font-body);
+      user-select: none;
+    }
+
+    /* ============================================================
+       BACKGROUND CANVASES & 4D PARALLAX STAGE
+       ============================================================ */
+    #bg-canvas,
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 1; }
+    #fx-canvas { z-index: 45; }
+
+    /* Shimmering Snow Ground Plane */
+    .snow-ground {
+      position: fixed;
+      left: -8%;
+      right: -8%;
+      bottom: -45px;
+      height: 28vh;
+      min-height: 150px;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 224, 140, 0.24) 0%, rgba(255, 200, 90, 0.08) 38%, transparent 72%),
+        radial-gradient(ellipse 110% 85% at 20% 100%, #d8e6f5 0%, #8fb2d4 45%, #2a486e 100%);
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      box-shadow:
+        inset 0 18px 40px rgba(255, 255, 255, 0.38),
+        0 -10px 60px rgba(255, 215, 130, 0.14);
+      transform-origin: bottom center;
+    }
+    .snow-ground::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.6) 0%, transparent 18%),
+        radial-gradient(circle at 72% 35%, rgba(255,244,200,0.45) 0%, transparent 22%),
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.5) 0%, transparent 30%);
+      mix-blend-mode: screen;
+      animation: groundShimmer 5s ease-in-out infinite alternate;
+    }
+    @keyframes groundShimmer {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.9; }
+    }
+
+    /* Main 3D Perspective Viewport */
+    .stage-3d {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .parallax-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       FLOATING TOP-RIGHT CONTROLS
+       ============================================================ */
+    .top-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 223, 128, 0.35);
+      background: rgba(8, 20, 38, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff6d6;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ctrl-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(18, 42, 74, 0.78);
+      border-color: rgba(255, 223, 128, 0.75);
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.22);
+    }
+    .ctrl-btn:active { transform: translateY(0) scale(0.97); }
+    .ctrl-btn.muted { opacity: 0.72; }
+
+    /* ============================================================
+       STAGE 1 — PLAYFUL NAME ENTRY GATE
+       ============================================================ */
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .entry-overlay.hidden {
+      opacity: 0;
+      transform: scale(0.92) translateY(-18px);
+      pointer-events: none;
+    }
+
+    .entry-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 32px 32px;
+      border-radius: 26px;
+      background: rgba(8, 22, 42, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 223, 128, 0.38);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 40px rgba(255, 200, 80, 0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+    .entry-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 238, 173, 0.16), transparent);
+      transform: rotate(25deg);
+      animation: cardSheen 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes cardSheen {
+      0%, 60% { left: -60%; }
+      100% { left: 135%; }
+    }
+
+    .entry-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      margin-bottom: 18px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+    }
+
+    .entry-prompt {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #f4f8ff;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .name-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 223, 128, 0.35);
+      background: rgba(4, 12, 26, 0.72);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .name-input::placeholder {
+      color: rgba(210, 225, 245, 0.55);
+      font-weight: 500;
+    }
+    .name-input:focus {
+      border-color: var(--gold-mid);
+      background: rgba(6, 18, 36, 0.88);
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.18), 0 0 22px rgba(255, 215, 0, 0.2);
+    }
+
+    .name-input.shake {
+      animation: inputShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+      border-color: #ff6b81 !important;
+      box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.22) !important;
+    }
+    @keyframes inputShake {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    .entry-error {
+      min-height: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ff9aa2;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .entry-error.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .entry-submit {
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d90429 0%, #ef233c 45%, #d4a017 100%);
+      background-size: 180% 180%;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 28px rgba(217, 4, 41, 0.42),
+        0 0 24px rgba(255, 215, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+    }
+    .entry-submit:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow:
+        0 14px 34px rgba(217, 4, 41, 0.52),
+        0 0 34px rgba(255, 215, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .entry-submit:active { transform: translateY(1px) scale(0.98); }
+
+    /* ============================================================
+       STAGE 2 — SANTA'S SLEIGH FLYOVER & TOAST
+       ============================================================ */
+    .santa-flyover {
+      position: fixed;
+      top: 10%;
+      left: -380px;
+      width: 340px;
+      height: 120px;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 0 16px rgba(255, 223, 128, 0.55));
+    }
+    .santa-flyover.flying {
+      opacity: 1;
+      animation: santaFly 4.8s cubic-bezier(0.32, 0.08, 0.58, 0.96) forwards;
+    }
+    @keyframes santaFly {
+      0%   { transform: translate(-12vw, 4vh) rotate(-6deg) scale(0.75); }
+      28%  { transform: translate(35vw, -3vh) rotate(-2deg) scale(0.95); }
+      52%  { transform: translate(62vw, -1vh) rotate(2deg) scale(1.0); }
+      76%  { transform: translate(88vw, -5vh) rotate(-3deg) scale(0.9); }
+      100% { transform: translate(135vw, -11vh) rotate(-7deg) scale(0.72); }
+    }
+
+    .santa-toast {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px) scale(0.92);
+      z-index: 50;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(12, 28, 52, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 223, 128, 0.55);
+      color: var(--gold-light);
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 215, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .santa-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* ============================================================
+       STAGE 3 — THREE DIVERSE 3D GIFT BOXES
+       ============================================================ */
+    .gifts-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: max(11vh, 68px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .gifts-stage.active {
+      opacity: 1;
+    }
+
+    .gifts-caption {
+      margin-bottom: 52px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(6, 18, 36, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 223, 128, 0.3);
+      font-size: clamp(15px, 2.2vw, 20px);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(255, 200, 60, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      max-width: 92vw;
+    }
+    .gifts-caption.show {
+      opacity: 1;
+      transform: translateY(0);
+      animation: captionBreathe 3.2s ease-in-out infinite;
+    }
+    @keyframes captionBreathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255, 215, 0, 0.14); }
+      50% { transform: scale(1.035); box-shadow: 0 0 30px rgba(255, 215, 0, 0.32); }
+    }
+
+    .gifts-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(26px, 5vw, 72px);
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .gift-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(-75vh) scale(0.85);
+      transition: opacity 0.55s ease, filter 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .gift-slot.dropped {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .gift-slot.dropping {
+      opacity: 1;
+      animation: giftDropBounce 1.15s cubic-bezier(0.28, 0.01, 0.44, 1) forwards;
+    }
+    @keyframes giftDropBounce {
+      0%   { transform: translateY(-72vh) rotate(-18deg) scale(0.75); }
+      48%  { transform: translateY(0) rotate(6deg) scaleX(1.22) scaleY(0.74); }
+      62%  { transform: translateY(-34px) rotate(-4deg) scaleX(0.92) scaleY(1.1); }
+      76%  { transform: translateY(0) rotate(2deg) scaleX(1.1) scaleY(0.9); }
+      88%  { transform: translateY(-10px) rotate(-1deg) scaleX(0.98) scaleY(1.02); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    .gift-slot.fade-away {
+      opacity: 0 !important;
+      transform: translateY(28px) scale(0.75) !important;
+      pointer-events: none !important;
+      transition: opacity 0.5s ease, transform 0.5s ease !important;
+    }
+
+    .gift-slot.opened-badge::after {
+      content: 'Đã mở ✓';
+      position: absolute;
+      top: -28px;
+      right: -10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd700, #f59e0b);
+      color: #1c1300;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.45);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .gift-shadow {
+      position: absolute;
+      bottom: 44px;
+      width: 110%;
+      height: 22px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.52) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .gift-visual {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45));
+    }
+    .gift-slot:hover .gift-visual {
+      filter: drop-shadow(0 18px 34px rgba(255, 215, 0, 0.42));
+      transform: scale(1.06) translateY(-6px);
+    }
+
+    .box-body {
+      position: relative;
+      border-radius: 8px 8px 12px 12px;
+      overflow: hidden;
+      box-shadow:
+        inset -12px -12px 24px rgba(0,0,0,0.38),
+        inset 10px 6px 20px rgba(255,255,255,0.22);
+    }
+    .box-lid {
+      position: absolute;
+      left: -6%;
+      width: 112%;
+      border-radius: 7px;
+      z-index: 5;
+      transform-origin: center bottom;
+      box-shadow:
+        0 8px 18px rgba(0,0,0,0.42),
+        inset 0 4px 10px rgba(255,255,255,0.3),
+        inset 0 -4px 10px rgba(0,0,0,0.32);
+    }
+
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px rgba(255, 223, 128, 0.35);
+    }
+    .ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 12px rgba(255, 223, 128, 0.25);
+    }
+    .bow {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+    }
+    .bow-loop {
+      position: absolute;
+      border-radius: 50% 50% 10% 50%;
+      box-shadow: inset 0 4px 8px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.35);
+    }
+    .bow-knot {
+      position: relative;
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.6), 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    /* Gift Box 1: Tall Striped Velvet Red */
+    .gift-1 .box-body {
+      width: 112px;
+      height: 152px;
+      background: repeating-linear-gradient(-45deg, #9e0b2e 0px, #9e0b2e 12px, #c9184a 12px, #c9184a 24px);
+    }
+    .gift-1 .box-lid {
+      top: -22px;
+      height: 30px;
+      background: repeating-linear-gradient(-45deg, #b80f37 0px, #b80f37 12px, #e02255 12px, #e02255 24px);
+    }
+    .gift-1 .ribbon-v {
+      width: 24px;
+      background: linear-gradient(90deg, #b8860b 0%, #ffe680 48%, #c99700 100%);
+    }
+    .gift-1 .ribbon-h {
+      height: 20px;
+      background: linear-gradient(180deg, #b8860b 0%, #ffe680 48%, #c99700 100%);
+    }
+    .gift-1 .bow { top: -28px; }
+    .gift-1 .bow-loop {
+      width: 36px; height: 28px;
+      background: linear-gradient(135deg, #fff3b0, #e6b800, #9c7200);
+    }
+    .gift-1 .bow-loop.left { right: 2px; transform: rotate(-28deg); }
+    .gift-1 .bow-loop.right { left: 2px; transform: scaleX(-1) rotate(-28deg); }
+    .gift-1 .bow-knot {
+      width: 18px; height: 18px;
+      background: radial-gradient(circle at 35% 35%, #fff8c9, #d4a017);
+    }
+    .gift-1.idle .gift-visual { animation: wobbleBox1 2.8s ease-in-out infinite; }
+    @keyframes wobbleBox1 {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-3.8deg); }
+      40% { transform: rotate(3.4deg); }
+      60% { transform: rotate(-1.6deg); }
+      80% { transform: rotate(1.2deg); }
+    }
+
+    /* Gift Box 2: Wide Polka-Dot Emerald */
+    .gift-2 .box-body {
+      width: 158px;
+      height: 112px;
+      background-color: #0b6e56;
+      background-image:
+        radial-gradient(circle, rgba(255, 224, 102, 0.92) 7px, transparent 8px),
+        radial-gradient(circle, rgba(255, 224, 102, 0.8) 5px, transparent 6px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px;
+    }
+    .gift-2 .box-lid {
+      top: -22px;
+      height: 28px;
+      background: linear-gradient(180deg, #169878, #085c47);
+    }
+    .gift-2 .ribbon-v {
+      width: 26px;
+      background: linear-gradient(90deg, #d9b97e 0%, #fff4d9 50%, #c9a66b 100%);
+    }
+    .gift-2 .ribbon-h {
+      height: 20px;
+      background: linear-gradient(180deg, #d9b97e 0%, #fff4d9 50%, #c9a66b 100%);
+    }
+    .gift-2 .bow { top: -26px; }
+    .gift-2 .bow-loop {
+      width: 40px; height: 26px;
+      background: linear-gradient(135deg, #fff6e0, #e5c687, #b08d4f);
+    }
+    .gift-2 .bow-loop.left { right: 2px; transform: rotate(-20deg); }
+    .gift-2 .bow-loop.right { left: 2px; transform: scaleX(-1) rotate(-20deg); }
+    .gift-2 .bow-knot {
+      width: 20px; height: 18px;
+      background: radial-gradient(circle at 35% 35%, #fff9eb, #caa561);
+    }
+    .gift-2.idle .gift-visual { animation: hopBox2 3.1s ease-in-out infinite; }
+    @keyframes hopBox2 {
+      0%, 62%, 100% { transform: translateY(0) scale(1, 1); }
+      70% { transform: translateY(4px) scale(1.06, 0.94); }
+      80% { transform: translateY(-20px) scale(0.95, 1.07); }
+      90% { transform: translateY(0) scale(1.04, 0.96); }
+    }
+
+    /* Gift Box 3: Compact Star-Patterned Royal Blue */
+    .gift-3 .box-body {
+      width: 118px;
+      height: 118px;
+      background-color: #162a70;
+      background-image:
+        radial-gradient(2.5px 2.5px at 20px 24px, #ffe680, transparent),
+        radial-gradient(2px 2px at 56px 18px, #fff3b0, transparent),
+        radial-gradient(3px 3px at 90px 36px, #ffd700, transparent),
+        radial-gradient(2px 2px at 34px 66px, #fff3b0, transparent),
+        radial-gradient(2.5px 2.5px at 78px 82px, #ffe680, transparent),
+        radial-gradient(2px 2px at 16px 96px, #ffd700, transparent),
+        radial-gradient(2px 2px at 100px 102px, #fff8c9, transparent),
+        radial-gradient(3px 3px at 58px 54px, #ffffff, transparent),
+        linear-gradient(145deg, #2140a3 0%, #0d1a4d 100%);
+    }
+    .gift-3 .box-lid {
+      top: -20px;
+      height: 26px;
+      background: linear-gradient(180deg, #2b50bf, #122361);
+    }
+    .gift-3 .ribbon-v {
+      width: 22px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #fff6d6 50%, #94a3b8 100%);
+    }
+    .gift-3 .ribbon-h {
+      height: 18px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #fff6d6 50%, #94a3b8 100%);
+    }
+    .gift-3 .bow { top: -24px; transform: translateX(-50%) rotate(11deg); }
+    .gift-3 .bow-loop {
+      width: 34px; height: 24px;
+      background: linear-gradient(135deg, #ffffff, #e2e8f0, #d4af37);
+    }
+    .gift-3 .bow-loop.left { right: 2px; transform: rotate(-24deg); }
+    .gift-3 .bow-loop.right { left: 2px; transform: scaleX(-1) rotate(-24deg); }
+    .gift-3 .bow-knot {
+      width: 17px; height: 17px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+    }
+    .gift-3.idle .gift-visual { animation: shiverBox3 2.6s ease-in-out infinite; }
+    @keyframes shiverBox3 {
+      0%, 55%, 100% { transform: translateX(0); }
+      60% { transform: translateX(-3px) rotate(-1deg); }
+      65% { transform: translateX(3px) rotate(1deg); }
+      70% { transform: translateX(-2.5px) rotate(-0.8deg); }
+      75% { transform: translateX(2.5px) rotate(0.8deg); }
+      80% { transform: translateX(-1px); }
+    }
+
+    .gift-label {
+      margin-top: 18px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(6, 16, 34, 0.72);
+      border: 1px solid rgba(255, 223, 128, 0.25);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f4e6b8;
+      text-align: center;
+      max-width: 175px;
+      line-height: 1.35;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .gift-slot.unboxing {
+      z-index: 40;
+      animation: boxExcitedShake 0.65s ease-in-out forwards;
+    }
+    @keyframes boxExcitedShake {
+      0%   { transform: scale(1) rotate(0deg); }
+      18%  { transform: scale(1.06, 0.94) rotate(-6deg); }
+      36%  { transform: scale(0.95, 1.07) rotate(6deg); }
+      54%  { transform: scale(1.08, 0.92) rotate(-7deg); }
+      72%  { transform: scale(0.94, 1.08) rotate(5deg); }
+      88%  { transform: scale(1.1, 0.9) rotate(0deg); }
+      100% { transform: scale(1.06) rotate(0deg); }
+    }
+
+    .gift-slot.lid-pop .box-lid {
+      animation: lidPopFlip 0.85s cubic-bezier(0.22, 1.15, 0.38, 1) forwards;
+    }
+    @keyframes lidPopFlip {
+      0%   { transform: translateY(0) rotateX(0deg) rotateZ(0deg); opacity: 1; }
+      45%  { transform: translateY(-165px) rotateX(115deg) rotateZ(-22deg); opacity: 1; }
+      100% { transform: translateY(-230px) rotateX(175deg) rotateZ(-36deg) scale(0.7); opacity: 0; }
+    }
+
+    .light-pillar {
+      position: fixed;
+      left: 50%;
+      bottom: 12vh;
+      width: 240px;
+      height: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(255, 240, 170, 0) 0%, rgba(255, 224, 110, 0.55) 45%, rgba(255, 245, 200, 0.9) 100%);
+      filter: blur(18px);
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      border-radius: 50% 50% 0 0;
+    }
+    .light-pillar.burst {
+      animation: pillarBurst 1.6s ease-out forwards;
+    }
+    @keyframes pillarBurst {
+      0%   { height: 0; opacity: 0; width: 90px; }
+      28%  { height: 92vh; opacity: 0.95; width: 280px; }
+      70%  { height: 98vh; opacity: 0.55; width: 380px; }
+      100% { height: 100vh; opacity: 0; width: 460px; }
+    }
+
+    /* ============================================================
+       STAGE 4 — LUSH, ULTRA-DETAILED RED & GOLD 4D CHRISTMAS TREE
+       ============================================================ */
+    .tree-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .tree-stage.active {
+      opacity: 1;
+    }
+
+    .tree-container {
+      position: relative;
+      width: min(520px, 92vw);
+      height: min(640px, 84vh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(0) scale(1);
+    }
+    .tree-stage.split .tree-container {
+      transform: translateX(-23vw) scale(0.95);
+    }
+
+    #tree-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 32px rgba(255, 200, 90, 0.16));
+    }
+
+    /* ============================================================
+       STAGE 5 — PERSONALIZED GLASSMORPHISM GREETING CARD
+       ============================================================ */
+    .card-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 6vw 24px 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .card-stage.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .greeting-card {
+      position: relative;
+      width: min(500px, 92vw);
+      padding: 38px 34px 30px;
+      border-radius: 26px;
+      background: rgba(8, 22, 42, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 223, 128, 0.38);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 44px rgba(255, 200, 80, 0.14);
+      overflow: hidden;
+      transform: translateX(48px) scale(0.95);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-stage.show .greeting-card {
+      transform: translateX(0) scale(1);
+    }
+
+    .greeting-card::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 55%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 238, 173, 0.22), transparent);
+      transform: rotate(24deg);
+      pointer-events: none;
+    }
+    .card-stage.show .greeting-card::before {
+      animation: borderShimmer 2.8s ease-out 0.3s 1 forwards;
+    }
+    @keyframes borderShimmer {
+      0% { left: -80%; }
+      100% { left: 150%; }
+    }
+
+    .card-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+    }
+
+    .card-headline {
+      font-family: var(--font-script);
+      font-size: clamp(38px, 5vw, 52px);
+      line-height: 1.22;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff8d6 0%, #ffd700 45%, #e6a800 85%, #fff0a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 200, 50, 0.28));
+      padding-right: 6px;
+    }
+
+    .card-body {
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      line-height: 1.72;
+      color: #eef4fc;
+      font-weight: 500;
+      min-height: 112px;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background: var(--gold-mid);
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      box-shadow: 0 0 10px var(--gold-mid);
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Nút xem ảnh bí mật riêng cho Hộp 3 */
+    .secret-photo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 223, 128, 0.65);
+      background: linear-gradient(135deg, rgba(201, 24, 74, 0.85), rgba(212, 160, 23, 0.8));
+      color: #fff8d6;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(201, 24, 74, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .secret-photo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 215, 0, 0.4);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 223, 128, 0.2);
+    }
+
+    .open-another-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 223, 128, 0.55);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(255, 165, 0, 0.1));
+      color: #fff4c2;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-another-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.28);
+    }
+
+    .card-signature {
+      font-family: var(--font-script);
+      font-size: 28px;
+      color: var(--gold-light);
+      margin-left: auto;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+    }
+
+    /* ============================================================
+       POPUP KHUNG ẢNH BÍ MẬT HỘP 3
+       ============================================================ */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 8, 18, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      perspective: 1100px;
+    }
+    .photo-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-frame {
+      position: relative;
+      padding: 18px 18px 54px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #8b0c28 0%, #b91c3a 48%, #6d071e 100%);
+      border: 2.5px solid rgba(255, 223, 128, 0.9);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.75),
+        0 0 46px rgba(255, 200, 80, 0.35),
+        inset 0 0 0 5px rgba(255, 235, 160, 0.25);
+      max-width: min(430px, 90vw);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .photo-modal.open .photo-frame {
+      transform: scale(1) translateY(0);
+    }
+
+    .photo-lights {
+      position: absolute;
+      top: -9px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .photo-bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffe680;
+      box-shadow: 0 0 12px #ffd700, 0 0 20px rgba(255, 215, 0, 0.8);
+      animation: bulbTwinkle 1.4s ease-in-out infinite alternate;
+    }
+    .photo-bulb:nth-child(even) {
+      background: #ff6b81;
+      box-shadow: 0 0 12px #ff4d6d, 0 0 20px rgba(255, 77, 109, 0.8);
+      animation-delay: 0.6s;
+    }
+    @keyframes bulbTwinkle {
+      from { opacity: 0.45; transform: scale(0.85); }
+      to   { opacity: 1; transform: scale(1.18); }
+    }
+
+    .photo-corner {
+      position: absolute;
+      font-size: 30px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+    .photo-corner.tl { top: -18px; left: -16px; transform: rotate(-16deg); }
+    .photo-corner.tr { top: -18px; right: -16px; transform: rotate(16deg); }
+    .photo-corner.bl { bottom: -14px; left: -12px; transform: rotate(-10deg); }
+    .photo-corner.br { bottom: -14px; right: -12px; transform: rotate(12deg); }
+
+    .photo-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #fff6d6;
+      background: #fff;
+    }
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff3b0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #ffe680;
+      background: #102a49;
+      color: #fff6d6;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+    .photo-close:hover {
+      background: #c9184a;
+      transform: scale(1.08);
+    }
+
+    /* ============================================================
+       RESPONSIVE MOBILE LAYOUT
+       ============================================================ */
+    @media (max-width: 860px) {
+      .gifts-row {
+        gap: 16px;
+        transform: scale(0.84);
+        transform-origin: bottom center;
+      }
+      .gift-label {
+        font-size: 11px;
+        max-width: 120px;
+        padding: 5px 8px;
+      }
+      .gifts-stage {
+        padding-bottom: max(9vh, 48px);
+      }
+
+      .tree-stage.split .tree-container {
+        transform: translateY(-23vh) scale(0.62);
+      }
+
+      .card-stage {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 16px 16px 22px;
+      }
+      .greeting-card {
+        padding: 26px 22px 22px;
+        transform: translateY(42px) scale(0.95);
+      }
+      .card-stage.show .greeting-card {
+        transform: translateY(0) scale(1);
+      }
+      .card-body {
+        min-height: 92px;
+        font-size: 15.5px;
+      }
+      .santa-flyover {
+        width: 240px;
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Atmosphere Canvas (Sky, Aurora, Stars, 3-Layer Snow) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Shimmering Snow Ground -->
+  <div class="snow-ground" id="snow-ground"></div>
+
+  <!-- Top-Right Floating Controls -->
+  <div class="top-controls">
+    <button class="ctrl-btn" id="music-btn" title="Bật/Tắt nhạc Giáng Sinh">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">Nhạc: Bật</span>
+    </button>
+    <button class="ctrl-btn" id="replay-btn" title="Làm lại từ đầu">
+      <span>↺</span>
+      <span>Làm lại từ đầu</span>
+    </button>
+  </div>
+
+  <!-- Stage 1: Playful Name Entry Gate -->
+  <div class="entry-overlay" id="entry-overlay">
+    <div class="entry-card">
+      <div class="entry-eyebrow">🎄 CHUYẾN XE NOEL 2026 🎄</div>
+      <p class="entry-prompt">ông già noel cần biết tên để giao quà cho đúng nha</p>
+      <div class="input-wrap">
+        <input
+          type="text"
+          id="name-input"
+          class="name-input"
+          placeholder="nhập tên của cậu vào đây..."
+          maxlength="32"
+          autocomplete="off"
+          autofocus
+        />
+      </div>
+      <div class="entry-error" id="entry-error">chưa nhập tên sao biết giao cho ai bây giờ haha</div>
+      <button class="entry-submit" id="entry-submit">Nhận quà ngay 🎁</button>
+    </div>
+  </div>
+
+  <!-- Stage 2: Santa Claus Sleigh Flyover -->
+  <div class="santa-flyover" id="santa-flyover" aria-hidden="true">
+    <svg viewBox="0 0 380 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="santaGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffe680" />
+          <stop offset="55%" stop-color="#fff6d6" />
+          <stop offset="100%" stop-color="#f5c542" />
+        </linearGradient>
+      </defs>
+      <path d="M98 70 Q155 62 215 62" stroke="#ffd700" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.85"/>
+      <path d="M102 74 Q175 68 275 58" stroke="#ffd700" stroke-width="1.4" opacity="0.7"/>
+      <g fill="url(#santaGold)">
+        <path d="M22 92 C40 94, 88 94, 108 88 C118 85, 124 76, 120 71 C116 68, 112 73, 109 78 C98 84, 52 86, 30 82 Z" />
+        <path d="M32 82 L30 62 C30 56, 40 54, 48 56 L72 60 C78 61, 82 54, 88 55 L104 68 L98 84 Z" fill="#c9184a"/>
+        <ellipse cx="48" cy="54" rx="14" ry="11" fill="#e0a800" transform="rotate(-12 48 54)"/>
+        <circle cx="72" cy="48" r="7.5" fill="#ffd9b3"/>
+        <path d="M64 46 C66 36, 76 34, 82 40 L63 44 Z" fill="#d90429"/>
+        <circle cx="62" cy="43" r="2.6" fill="#fff"/>
+        <path d="M69 50 C71 58, 79 58, 80 51 Z" fill="#fff"/>
+        <path d="M62 55 C60 66, 62 72, 76 72 L84 62 C82 56, 76 54, 62 55 Z" fill="#d90429"/>
+        <path d="M74 58 L90 56" stroke="#d90429" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(185, 34)" fill="url(#santaGold)">
+        <ellipse cx="26" cy="30" rx="18" ry="8.5" transform="rotate(-6 26 30)"/>
+        <path d="M38 25 L46 12 L52 14 L46 28 Z"/>
+        <ellipse cx="50" cy="11" rx="7" ry="4.5" transform="rotate(-12 50 11)"/>
+        <circle cx="56" cy="11" r="2.2" fill="#ff4d6d"/>
+        <path d="M47 8 L44 0 M45 4 L40 2 M49 7 L52 -1 M50 3 L55 1" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M14 35 L4 48 M20 36 L14 50 M34 34 L44 46 M38 33 L50 42" stroke="url(#santaGold)" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(268, 22)" fill="url(#santaGold)">
+        <ellipse cx="26" cy="30" rx="19" ry="9" transform="rotate(-8 26 30)"/>
+        <path d="M38 25 L48 11 L54 13 L47 28 Z"/>
+        <ellipse cx="52" cy="10" rx="7.5" ry="4.8" transform="rotate(-14 52 10)"/>
+        <circle cx="59" cy="10" r="3.2" fill="#ff2e55"/>
+        <circle cx="59" cy="10" r="7" fill="#ff2e55" opacity="0.38"/>
+        <path d="M48 7 L45 -2 M46 3 L41 1 M51 6 L55 -2 M52 2 L57 0" stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 35 L3 49 M20 36 L14 52 M35 34 L46 47 M39 33 L52 43" stroke="url(#santaGold)" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Brief Playful Toast During Flyover -->
+  <div class="santa-toast" id="santa-toast"></div>
+
+  <!-- Radiant Golden Pillar on Unbox -->
+  <div class="light-pillar" id="light-pillar"></div>
+
+  <!-- Main 3D Parallax Container -->
+  <div class="stage-3d">
+    <div class="parallax-layer" id="parallax-layer">
+
+      <!-- Stage 3: Three Diverse, Playful 3D Gift Boxes -->
+      <div class="gifts-stage" id="gifts-stage">
+        <div class="gifts-caption" id="gifts-caption"></div>
+        <div class="gifts-row" id="gifts-row">
+
+          <div class="gift-slot gift-1" data-box="1">
+            <div class="gift-shadow"></div>
+            <div class="gift-visual">
+              <div class="box-lid">
+                <div class="ribbon-v"></div>
+                <div class="bow">
+                  <div class="bow-loop left"></div>
+                  <div class="bow-loop right"></div>
+                  <div class="bow-knot"></div>
+                </div>
+              </div>
+              <div class="box-body">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+              </div>
+            </div>
+            <div class="gift-label">Hộp 1 • Dài nhưng chưa biết có to không</div>
+          </div>
+
+          <div class="gift-slot gift-2" data-box="2">
+            <div class="gift-shadow"></div>
+            <div class="gift-visual">
+              <div class="box-lid">
+                <div class="ribbon-v"></div>
+                <div class="bow">
+                  <div class="bow-loop left"></div>
+                  <div class="bow-loop right"></div>
+                  <div class="bow-knot"></div>
+                </div>
+              </div>
+              <div class="box-body">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+              </div>
+            </div>
+            <div class="gift-label">Hộp 2 • Nhìn hơi nặng đô đấy</div>
+          </div>
+
+          <div class="gift-slot gift-3" data-box="3">
+            <div class="gift-shadow"></div>
+            <div class="gift-visual">
+              <div class="box-lid">
+                <div class="ribbon-v"></div>
+                <div class="bow">
+                  <div class="bow-loop left"></div>
+                  <div class="bow-loop right"></div>
+                  <div class="bow-knot"></div>
+                </div>
+              </div>
+              <div class="box-body">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+              </div>
+            </div>
+            <div class="gift-label">Hộp 3 • Mở đi đừng ngại</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Stage 4: Lush, Ultra-Detailed Red & Gold 4D Christmas Tree -->
+      <div class="tree-stage" id="tree-stage">
+        <div class="tree-container" id="tree-container">
+          <canvas id="tree-canvas"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stage 5: Personalized Glassmorphism Greeting Card -->
+  <div class="card-stage" id="card-stage">
+    <div class="greeting-card">
+      <div class="card-eyebrow">✨ MERRY CHRISTMAS 2026 ✨</div>
+      <h2 class="card-headline" id="card-headline"></h2>
+      <p class="card-body"><span id="card-text"></span><span class="typing-cursor" id="typing-cursor"></span></p>
+      <button
+        type="button"
+        id="box3-photo-link"
+        class="secret-photo-btn"
+        style="display: none;"
+      >
+        📸 Xem ảnh bí mật
+      </button>
+      <div class="card-footer">
+        <button class="open-another-btn" id="open-another-btn">🎁 Mở hộp khác</button>
+        <div class="card-signature" id="card-signature">— 22.thq3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Khung Ảnh Bí Mật Hộp 3 -->
+  <div class="photo-modal" id="photo-modal">
+    <div class="photo-frame" id="photo-frame">
+      <button type="button" class="photo-close" id="photo-close" title="Đóng">✖</button>
+      <div class="photo-lights">
+        <span class="photo-bulb"></span><span class="photo-bulb"></span>
+        <span class="photo-bulb"></span><span class="photo-bulb"></span>
+        <span class="photo-bulb"></span><span class="photo-bulb"></span>
+        <span class="photo-bulb"></span><span class="photo-bulb"></span>
+      </div>
+      <span class="photo-corner tl">🎄</span>
+      <span class="photo-corner tr">🎀</span>
+      <span class="photo-corner bl">❄️</span>
+      <span class="photo-corner br">🎁</span>
+
+      <div class="photo-inner">
+        <img src="maqr.jpeg" alt="Món quà bí mật Noel" />
+      </div>
+      <div class="photo-caption">Chúc may mắn, ting ting đi nha 💸</div>
+    </div>
+  </div>
+
+  <!-- Foreground FX Canvas (Sparkles, Stardust Trail, Confetti, Snow Dust) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <script>
+    /* ============================================================
+       EASY-TO-EDIT CONFIGURATION
+       ============================================================ */
+    const SENDER_NAME = "22.thq3";
+
+    const GIFT_MESSAGES = {
+      1: {
+        headline: (name) => `Noel ấm áp nha ${name}`,
+        body: (name) =>
+          `noel rồi đó ${name}, chúc cậu mùa đông này ấm áp, ra đường nhớ mặc đủ áo chứ không lạnh quá lại ngồi run haha. năm nay ngoan thì chắc ông già noel phát người yêu đấy`
+      },
+      2: {
+        headline: (name) => `Ăn chơi tới bến đi ${name}`,
+        body: (name) =>
+          `giáng sinh vui vẻ nha ${name} ơi. chúc cậu ăn ngập mồm mà không tăng cân, ví lúc nào cũng rủng rỉnh và sớm hết ế nếu đang ế nha`
+      },
+      3: {
+        headline: (name) => `Năm mới bớt báo nha ${name}`,
+        body: (name) =>
+          `còn mấy ngày nữa là hết năm rồi ${name}, chúc cậu mọi deadline đều qua nhẹ nhàng, sức khỏe dồi dào và sang năm mới bớt nhây lại chút... à thôi nhây vậy mới vui`
+      }
+    };
+
+    /* ============================================================
+       GLOBAL STATE
+       ============================================================ */
+    let recipientName = "";
+    let openedBoxes = new Set();
+    let isUnboxing = false;
+    let currentStage = "entry";
+    let typeTimer = null;
+    let treeTimers = [];
+
+    let pointerX = 0, pointerY = 0;
+    let smoothX = 0, smoothY = 0;
+
+    const bgCanvas = document.getElementById("bg-canvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    const treeCanvas = document.getElementById("tree-canvas");
+    const treeCtx = treeCanvas.getContext("2d");
+
+    const parallaxLayer = document.getElementById("parallax-layer");
+    const entryOverlay = document.getElementById("entry-overlay");
+    const nameInput = document.getElementById("name-input");
+    const entryError = document.getElementById("entry-error");
+    const entrySubmit = document.getElementById("entry-submit");
+
+    const santaFlyover = document.getElementById("santa-flyover");
+    const santaToast = document.getElementById("santa-toast");
+    const lightPillar = document.getElementById("light-pillar");
+
+    const giftsStage = document.getElementById("gifts-stage");
+    const giftsCaption = document.getElementById("gifts-caption");
+    const giftSlots = document.querySelectorAll(".gift-slot");
+
+    const treeStage = document.getElementById("tree-stage");
+    const cardStage = document.getElementById("card-stage");
+    const cardHeadline = document.getElementById("card-headline");
+    const cardText = document.getElementById("card-text");
+    const typingCursor = document.getElementById("typing-cursor");
+    const cardSignature = document.getElementById("card-signature");
+    const openAnotherBtn = document.getElementById("open-another-btn");
+
+    const musicBtn = document.getElementById("music-btn");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const replayBtn = document.getElementById("replay-btn");
+
+    cardSignature.textContent = `— ${SENDER_NAME}`;
+
+    function formatName(raw) {
+      return raw
+        .trim()
+        .replace(/\s+/g, " ")
+        .split(" ")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
+    }
+
+    /* ============================================================
+       CANVAS SIZING
+       ============================================================ */
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    function resizeCanvases() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      bgCanvas.width = W * dpr;
+      bgCanvas.height = H * dpr;
+      bgCanvas.style.width = W + "px";
+      bgCanvas.style.height = H + "px";
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      fxCanvas.width = W * dpr;
+      fxCanvas.height = H * dpr;
+      fxCanvas.style.width = W + "px";
+      fxCanvas.style.height = H + "px";
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const tc = document.getElementById("tree-container");
+      const tw = tc.clientWidth || 520;
+      const th = tc.clientHeight || 640;
+      treeCanvas.width = tw * dpr;
+      treeCanvas.height = th * dpr;
+      treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+
+    /* ============================================================
+       WEB AUDIO API — CHRISTMAS MUSIC-BOX MELODY
+       ============================================================ */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicInterval = null;
+    let noteIndex = 0;
+
+    const MELODY = [
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 3], [0, 1],
+      [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+      [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+      [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2],
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 3], [0, 1],
+      [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+      [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+      [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1], [523.25, 3], [0, 1]
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playBellNote(freq, duration) {
+      if (!audioCtx || !musicPlaying || freq <= 0) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const overGain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      overtone.type = "triangle";
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.75);
+
+      overGain.gain.setValueAtTime(0.0001, now);
+      overGain.gain.exponentialRampToValueAtTime(0.032, now + 0.012);
+      overGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+
+      osc.connect(gain);
+      overtone.connect(overGain);
+      gain.connect(audioCtx.destination);
+      overGain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + duration + 0.85);
+      overtone.stop(now + duration + 0.85);
+    }
+
+    function playSfxChime() {
+      if (!audioCtx || !musicPlaying) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playBellNote(f, 0.35), idx * 75);
+      });
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const [freq, beats] = MELODY[noteIndex % MELODY.length];
+      const dur = beats * 0.28;
+      playBellNote(freq, dur);
+      noteIndex++;
+      musicInterval = setTimeout(scheduleNextNote, dur * 1000);
+    }
+
+    function startMusic() {
+      initAudio();
+      if (musicPlaying) return;
+      musicPlaying = true;
+      updateMusicUI();
+      scheduleNextNote();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicInterval);
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      musicIcon.textContent = musicPlaying ? "🎵" : "🔇";
+      musicLabel.textContent = musicPlaying ? "Nhạc: Bật" : "Nhạc: Tắt";
+      musicBtn.classList.toggle("muted", !musicPlaying);
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* ============================================================
+       4D ATMOSPHERE: STARS, AURORA, 3-LAYER SNOWFALL
+       ============================================================ */
+    const stars = Array.from({ length: 130 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.72,
+      r: Math.random() * 1.8 + 0.4,
+      twinkle: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.03
+    }));
+
+    const snowflakes = [];
+    for (let i = 0; i < 110; i++) {
+      const layer = i < 45 ? 0 : i < 85 ? 1 : 2;
+      snowflakes.push({
+        layer,
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: layer === 0 ? Math.random() * 1.4 + 0.7 : layer === 1 ? Math.random() * 2.5 + 1.4 : Math.random() * 5.2 + 3.2,
+        vy: layer === 0 ? 0.35 + Math.random() * 0.4 : layer === 1 ? 0.9 + Math.random() * 0.8 : 1.7 + Math.random() * 1.3,
+        vx: (Math.random() - 0.5) * 0.5,
+        sway: Math.random() * Math.PI * 2,
+        alpha: layer === 0 ? 0.28 + Math.random() * 0.25 : layer === 1 ? 0.65 + Math.random() * 0.3 : 0.35 + Math.random() * 0.28
+      });
+    }
+
+    let bgTime = 0;
+    function drawBackground() {
+      bgTime += 0.01;
+      bgCtx.clearRect(0, 0, W, H);
+
+      const skyGrad = bgCtx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, "#030812");
+      skyGrad.addColorStop(0.55, "#09182e");
+      skyGrad.addColorStop(1, "#0f2a47");
+      bgCtx.fillStyle = skyGrad;
+      bgCtx.fillRect(0, 0, W, H);
+
+      bgCtx.save();
+      const auroraColors = [
+        ["rgba(20, 220, 180, 0.12)", "rgba(120, 90, 240, 0.08)"],
+        ["rgba(64, 240, 195, 0.09)", "rgba(255, 200, 120, 0.05)"],
+        ["rgba(130, 80, 255, 0.08)", "rgba(30, 210, 175, 0.07)"]
+      ];
+      for (let b = 0; b < 3; b++) {
+        bgCtx.beginPath();
+        const baseY = H * (0.18 + b * 0.08);
+        bgCtx.moveTo(-40, baseY);
+        for (let x = -40; x <= W + 40; x += 60) {
+          const wave =
+            Math.sin(x * 0.004 + bgTime * (0.7 + b * 0.22) + b * 2) * 34 +
+            Math.cos(x * 0.009 - bgTime * 0.5) * 18;
+          bgCtx.lineTo(x + smoothX * (12 + b * 6), baseY + wave);
+        }
+        bgCtx.lineTo(W + 40, baseY + 120);
+        bgCtx.lineTo(-40, baseY + 120);
+        bgCtx.closePath();
+
+        const g = bgCtx.createLinearGradient(0, baseY - 30, 0, baseY + 110);
+        g.addColorStop(0, "transparent");
+        g.addColorStop(0.45, auroraColors[b][0]);
+        g.addColorStop(0.75, auroraColors[b][1]);
+        g.addColorStop(1, "transparent");
+        bgCtx.fillStyle = g;
+        bgCtx.fill();
+      }
+      bgCtx.restore();
+
+      for (const s of stars) {
+        s.twinkle += s.speed;
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.twinkle));
+        bgCtx.beginPath();
+        bgCtx.arc(s.x * W + smoothX * 6, s.y * H + smoothY * 4, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(255, 248, 225, ${alpha})`;
+        bgCtx.fill();
+      }
+
+      for (const f of snowflakes) {
+        f.sway += 0.015;
+        const parallaxPush = (f.layer + 1) * 0.55;
+        f.x += f.vx + Math.sin(f.sway) * (0.35 + f.layer * 0.25) + smoothX * parallaxPush;
+        f.y += f.vy;
+
+        if (f.y > H + 12) { f.y = -12; f.x = Math.random() * W; }
+        if (f.x > W + 15) f.x = -15;
+        if (f.x < -15) f.x = W + 15;
+
+        bgCtx.beginPath();
+        if (f.layer === 2) {
+          const g = bgCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+          g.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+          g.addColorStop(0.6, `rgba(220, 240, 255, ${f.alpha * 0.45})`);
+          g.addColorStop(1, "rgba(255, 255, 255, 0)");
+          bgCtx.fillStyle = g;
+          bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        } else {
+          bgCtx.fillStyle = `rgba(240, 248, 255, ${f.alpha})`;
+          bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        bgCtx.fill();
+      }
+
+      requestAnimationFrame(drawBackground);
+    }
+    requestAnimationFrame(drawBackground);
+
+    /* ============================================================
+       FX PARTICLES
+       ============================================================ */
+    const particles = [];
+
+    function spawnStardust(x, y, count = 2, color = "#ffe680") {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          type: "dust",
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 1.4 - 0.4,
+          r: Math.random() * 2.6 + 1,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.02,
+          color
+        });
+      }
+    }
+
+    function spawnSnowPuff(x, y) {
+      for (let i = 0; i < 20; i++) {
+        particles.push({
+          type: "puff",
+          x: x + (Math.random() - 0.5) * 40,
+          y,
+          vx: (Math.random() - 0.5) * 5.2,
+          vy: -Math.random() * 3.8 - 1.2,
+          r: Math.random() * 5 + 2.5,
+          life: 1,
+          decay: 0.024 + Math.random() * 0.018,
+          color: "#eef6ff"
+        });
+      }
+    }
+
+    function spawnConfettiBurst(x, y, count = 90) {
+      const colors = ["#ffd700", "#ff4d6d", "#2ec4b6", "#fff3b0", "#4cc9f0", "#ff9f1c", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 9 + 3;
+        particles.push({
+          type: "confetti",
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.5,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 3,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.008,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function drawFX() {
+      fxCtx.clearRect(0, 0, W, H);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        p.x += p.vx;
+        p.y += p.vy;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        if (p.type === "dust") {
+          fxCtx.fillStyle = p.color;
+          fxCtx.shadowColor = p.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else if (p.type === "puff") {
+          p.vy += 0.12;
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else if (p.type === "confetti") {
+          p.vy += 0.22;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate((p.rot * Math.PI) / 180);
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        fxCtx.restore();
+      }
+      requestAnimationFrame(drawFX);
+    }
+    requestAnimationFrame(drawFX);
+
+    /* ============================================================
+       PARALLAX & STARDUST POINTER TRACKING
+       ============================================================ */
+    function handlePointer(x, y) {
+      pointerX = (x / W) * 2 - 1;
+      pointerY = (y / H) * 2 - 1;
+      spawnStardust(x, y, 1, Math.random() > 0.4 ? "#ffe680" : "#ffffff");
+    }
+    window.addEventListener("mousemove", (e) => handlePointer(e.clientX, e.clientY));
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    function updateParallax() {
+      smoothX += (pointerX - smoothX) * 0.08;
+      smoothY += (pointerY - smoothY) * 0.08;
+      parallaxLayer.style.transform = `rotateY(${smoothX * 5.5}deg) rotateX(${-smoothY * 4}deg)`;
+      requestAnimationFrame(updateParallax);
+    }
+    requestAnimationFrame(updateParallax);
+
+    /* ============================================================
+       STAGE 1: NAME ENTRY SUBMIT
+       ============================================================ */
+    function submitName() {
+      const raw = nameInput.value.trim();
+      if (!raw) {
+        entryError.classList.add("show");
+        nameInput.classList.remove("shake");
+        void nameInput.offsetWidth;
+        nameInput.classList.add("shake");
+        nameInput.focus();
+        return;
+      }
+      entryError.classList.remove("show");
+      recipientName = formatName(raw);
+      startMusic();
+      entryOverlay.classList.add("hidden");
+      setTimeout(() => startSantaFlyover(), 450);
+    }
+    entrySubmit.addEventListener("click", submitName);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitName();
+    });
+
+    /* ============================================================
+       STAGE 2: SANTA SLEIGH FLYOVER & DROPPING 3 GIFT BOXES
+       ============================================================ */
+    let santaDustTimer = null;
+
+    function startSantaFlyover() {
+      currentStage = "flyover";
+      giftsStage.classList.add("active");
+      giftsCaption.classList.remove("show");
+
+      giftSlots.forEach((slot) => {
+        slot.classList.remove("dropped", "dropping", "idle", "fade-away", "unboxing", "lid-pop");
+      });
+
+      santaFlyover.classList.remove("flying");
+      void santaFlyover.offsetWidth;
+      santaFlyover.classList.add("flying");
+
+      santaToast.textContent = `ớ ớ rớt quà rồi ${recipientName} ơi!`;
+      setTimeout(() => santaToast.classList.add("show"), 950);
+      setTimeout(() => santaToast.classList.remove("show"), 3900);
+
+      clearInterval(santaDustTimer);
+      santaDustTimer = setInterval(() => {
+        const rect = santaFlyover.getBoundingClientRect();
+        if (rect.left > -200 && rect.left < W + 100) {
+          spawnStardust(rect.left + 20, rect.top + rect.height * 0.65, 3, "#ffe680");
+        }
+      }, 45);
+
+      const dropTimes = [1150, 1700, 2250];
+      giftSlots.forEach((slot, idx) => {
+        setTimeout(() => {
+          slot.classList.add("dropping");
+          setTimeout(() => {
+            const r = slot.getBoundingClientRect();
+            spawnSnowPuff(r.left + r.width / 2, r.bottom - 52);
+            playBellNote(523.25 + idx * 130, 0.2);
+          }, 560);
+          setTimeout(() => {
+            slot.classList.remove("dropping");
+            slot.classList.add("dropped", "idle");
+          }, 1180);
+        }, dropTimes[idx]);
+      });
+
+      setTimeout(() => {
+        clearInterval(santaDustTimer);
+        currentStage = "gifts";
+        giftsCaption.textContent = `tới giờ bóc quà rồi, chọn đại một hộp đi ${recipientName} ơi`;
+        giftsCaption.classList.add("show");
+      }, 3650);
+    }
+
+    /* ============================================================
+       STAGE 3: UNBOXING
+       ============================================================ */
+    giftSlots.forEach((slot) => {
+      slot.addEventListener("click", () => {
+        if (isUnboxing || currentStage !== "gifts") return;
+        const boxId = Number(slot.dataset.box);
+        isUnboxing = true;
+        openedBoxes.add(boxId);
+        slot.classList.add("opened-badge");
+
+        giftsCaption.classList.remove("show");
+        giftSlots.forEach((other) => {
+          other.classList.remove("idle");
+          if (other !== slot) other.classList.add("fade-away");
+        });
+
+        slot.classList.add("unboxing");
+        playSfxChime();
+
+        setTimeout(() => {
+          slot.classList.add("lid-pop");
+          lightPillar.classList.remove("burst");
+          void lightPillar.offsetWidth;
+          lightPillar.classList.add("burst");
+
+          const r = slot.getBoundingClientRect();
+          spawnConfettiBurst(r.left + r.width / 2, r.top + r.height / 2, 110);
+          spawnStardust(r.left + r.width / 2, r.top + r.height / 2, 40, "#fff3b0");
+        }, 640);
+
+        setTimeout(() => {
+          giftsStage.classList.remove("active");
+          startTreeAndCard(boxId);
+        }, 1500);
+      });
+    });
+
+    /* ============================================================
+       STAGE 4: LUSH RED & GOLD 4D VOLUMETRIC CHRISTMAS TREE
+       ============================================================ */
+    let treeAnimId = null;
+    let treeStartTime = 0;
+
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    const treeFoliage = [];
+    const treeRibbons = [];
+    const treeBows = [];
+    const treePoinsettias = [];
+    const treeBaubles = [];
+    const treePlaques = [];
+    const treeSnowflakes = [];
+    const treeLights = [];
+    const fencePosts = [];
+    const baseGifts = [];
+
+    (function buildRedGoldTree() {
+      const rand = seededRand(20262512);
+
+      const LEVELS = 34;
+      for (let l = 0; l < LEVELS; l++) {
+        const t = l / (LEVELS - 1);
+        const yBase = 152 - t * 340;
+        const maxR = Math.pow(1 - t, 0.86) * 166 + 8;
+        const count = Math.max(6, Math.floor(9 + (1 - t) * 24));
+
+        for (let b = 0; b < count; b++) {
+          const angle = (b / count) * Math.PI * 2 + l * 0.65 + (rand() - 0.5) * 0.35;
+          const segs = t > 0.8 ? 2 : 3;
+          for (let s = 0; s < segs; s++) {
+            const sr = (s + 0.38 + rand() * 0.22) / segs;
+            const r = maxR * sr;
+            const droop = sr * sr * (1 - t * 0.5) * 24;
+            const y = yBase + droop + (rand() - 0.5) * 5;
+            const color =
+              sr < 0.38 ? "#062417" :
+              sr < 0.72 ? (rand() > 0.45 ? "#0d4a2e" : "#0b3d25") :
+              (rand() > 0.35 ? "#1b6e44" : "#145936");
+
+            treeFoliage.push({
+              type: "foliage",
+              t, sr,
+              x: Math.cos(angle) * r,
+              y,
+              z: Math.sin(angle) * r,
+              size: (1 - t * 0.48) * (12 + sr * 11 + rand() * 5),
+              color,
+              snowCap: sr > 0.64 && rand() > 0.52,
+              swayPhase: rand() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      const TURNS = 4.5;
+      const RIBBON_STEPS = 160;
+      for (let i = 0; i < RIBBON_STEPS; i++) {
+        const t = i / (RIBBON_STEPS - 1);
+        const angle = t * Math.PI * 2 * TURNS;
+        const r = Math.pow(1 - t, 0.86) * 171 + 10;
+        const drape = Math.abs(Math.sin(angle * 2.0)) * 12 * (1 - t * 0.5);
+        const y = 148 - t * 324 + drape;
+        treeRibbons.push({
+          type: "ribbon",
+          t,
+          x: Math.cos(angle) * r,
+          y,
+          z: Math.sin(angle) * r,
+          w: (1 - t * 0.45) * 9.5 + 4
+        });
+      }
+
+      const bowTiers = [
+        { t: 0.18, angles: [0.3, 2.2, 4.3] },
+        { t: 0.42, angles: [1.1, 3.2, 5.1] },
+        { t: 0.66, angles: [0.2, 2.6, 4.6] },
+        { t: 0.84, angles: [1.4, 4.4] }
+      ];
+      bowTiers.forEach((tier) => {
+        const r = Math.pow(1 - tier.t, 0.86) * 173 + 9;
+        const y = 146 - tier.t * 324;
+        tier.angles.forEach((a) => {
+          treeBows.push({
+            type: "bow",
+            t: tier.t,
+            x: Math.cos(a) * r,
+            y,
+            z: Math.sin(a) * r,
+            scale: 1.08 - tier.t * 0.4
+          });
+        });
+      });
+
+      for (let i = 0; i < 16; i++) {
+        const t = 0.08 + (i / 16) * 0.72;
+        const a = i * 2.39996 + 0.5;
+        const r = Math.pow(1 - t, 0.86) * 169 + 8;
+        const y = 146 - t * 324;
+        treePoinsettias.push({
+          type: "poinsettia",
+          t,
+          x: Math.cos(a) * r,
+          y,
+          z: Math.sin(a) * r,
+          scale: 1.05 - t * 0.42,
+          rot: rand() * Math.PI
+        });
+      }
+
+      for (let i = 0; i < 40; i++) {
+        const t = 0.05 + (i / 40) * 0.84;
+        const a = i * 2.39996 + (rand() - 0.5) * 0.25;
+        const r = Math.pow(1 - t, 0.86) * 169 + 8;
+        const y = 146 - t * 324;
+        treeBaubles.push({
+          type: "bauble",
+          t,
+          x: Math.cos(a) * r,
+          y,
+          z: Math.sin(a) * r,
+          radius: 6.5 + (1 - t) * 4.8,
+          isGold: i % 5 === 0,
+          isMatte: i % 3 === 0
+        });
+      }
+
+      [
+        { t: 0.32, a: 1.3 },
+        { t: 0.56, a: 3.9 },
+        { t: 0.74, a: 0.4 }
+      ].forEach((p) => {
+        const r = Math.pow(1 - p.t, 0.86) * 173 + 10;
+        treePlaques.push({
+          type: "plaque",
+          t: p.t,
+          x: Math.cos(p.a) * r,
+          y: 146 - p.t * 324,
+          z: Math.sin(p.a) * r
+        });
+      });
+
+      for (let i = 0; i < 24; i++) {
+        const t = 0.1 + rand() * 0.78;
+        const a = rand() * Math.PI * 2;
+        const r = Math.pow(1 - t, 0.86) * 170 + 7;
+        treeSnowflakes.push({
+          type: "snowflake",
+          t,
+          x: Math.cos(a) * r,
+          y: 146 - t * 324,
+          z: Math.sin(a) * r,
+          size: 4 + rand() * 4.5,
+          phase: rand() * Math.PI * 2
+        });
+      }
+
+      for (let i = 0; i < 160; i++) {
+        const t = i / 159;
+        const a = t * Math.PI * 2 * 9 + (rand() - 0.5) * 0.35;
+        const r = (Math.pow(1 - t, 0.86) * 168 + 8) * (0.85 + rand() * 0.15);
+        treeLights.push({
+          type: "led",
+          t,
+          x: Math.cos(a) * r,
+          y: 150 - t * 334 + (rand() - 0.5) * 6,
+          z: Math.sin(a) * r,
+          color: i % 4 === 0 ? "#ffe066" : i % 4 === 1 ? "#ff4d6d" : "#fff6d6",
+          radius: 1.9 + rand() * 1.4,
+          phase: rand() * Math.PI * 2,
+          speed: 2.5 + rand() * 3.5
+        });
+      }
+
+      const POSTS = 22;
+      const FENCE_R = 178;
+      for (let i = 0; i < POSTS; i++) {
+        const a = (i / POSTS) * Math.PI * 2;
+        fencePosts.push({
+          type: "fence",
+          x: Math.cos(a) * FENCE_R,
+          y: 204,
+          z: Math.sin(a) * FENCE_R,
+          a
+        });
+      }
+
+      [
+        { x: -94, z: 74, w: 42, h: 32, c: "#b91c1c", r: "#ffd700" },
+        { x: -62, z: 98, w: 34, h: 24, c: "#d4a017", r: "#9e0b2e" },
+        { x: 78, z: 68, w: 46, h: 34, c: "#9e0b2e", r: "#ffe680" },
+        { x: 42, z: 96, w: 32, h: 26, c: "#c9184a", r: "#fff3b0" },
+        { x: 0, z: 112, w: 38, h: 28, c: "#e6b800", r: "#b91c1c" },
+        { x: -72, z: -76, w: 40, h: 28, c: "#9e0b2e", r: "#ffd700" },
+        { x: 66, z: -80, w: 36, h: 26, c: "#d4a017", r: "#9e0b2e" }
+      ].forEach((g) => baseGifts.push({ type: "gift", ...g, y: 206 }));
+    })();
+
+    function project3D(x, y, z, rotY, rotX, fov, camDist, cx, cy, scale) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const perspective = fov / (camDist + z2);
+      return {
+        sx: cx + x1 * perspective * scale,
+        sy: cy + y2 * perspective * scale,
+        depth: z2,
+        p: perspective * scale
+      };
+    }
+
+    function drawRedPeakStar(ctx, sx, sy, p, elapsed, appear) {
+      if (appear <= 0) return;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(appear, appear);
+
+      const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 58 * p);
+      halo.addColorStop(0, "rgba(255, 238, 173, 0.85)");
+      halo.addColorStop(0.32, "rgba(255, 77, 109, 0.42)");
+      halo.addColorStop(1, "rgba(255, 215, 0, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, 58 * p, 0, Math.PI * 2);
+      ctx.fill();
+
+      const spinX = 0.78 + 0.22 * Math.abs(Math.cos(elapsed * 1.1));
+      ctx.scale(spinX, 1);
+
+      const outerR = 26 * p;
+      const innerR = 11 * p;
+      const spikes = 5;
+
+      for (let i = 0; i < spikes * 2; i++) {
+        const a1 = (i * Math.PI) / spikes - Math.PI / 2;
+        const a2 = ((i + 1) * Math.PI) / spikes - Math.PI / 2;
+        const r1 = i % 2 === 0 ? outerR : innerR;
+        const r2 = (i + 1) % 2 === 0 ? outerR : innerR;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a1) * r1, Math.sin(a1) * r1);
+        ctx.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2);
+        ctx.closePath();
+
+        ctx.fillStyle = i % 2 === 0 ? "#ff2e55" : "#a30829";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 223, 128, 0.65)";
+        ctx.lineWidth = 0.9 * p;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#fff8d6";
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.5 * p, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPlushBow(ctx, sx, sy, s, p) {
+      const sz = 11 * s * p;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.fillStyle = "#b80f37";
+      ctx.beginPath();
+      ctx.moveTo(-sz * 0.2, sz * 0.1);
+      ctx.lineTo(-sz * 0.95, sz * 1.45);
+      ctx.lineTo(-sz * 0.35, sz * 1.25);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(sz * 0.2, sz * 0.1);
+      ctx.lineTo(sz * 0.95, sz * 1.45);
+      ctx.lineTo(sz * 0.35, sz * 1.25);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#ffd700";
+      ctx.lineWidth = 1.2 * p;
+      ctx.fillStyle = "#d90429";
+      ctx.beginPath();
+      ctx.ellipse(-sz * 0.72, -sz * 0.15, sz * 0.75, sz * 0.45, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(sz * 0.72, -sz * 0.15, sz * 0.75, sz * 0.45, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffe680";
+      ctx.beginPath();
+      ctx.arc(0, -sz * 0.05, sz * 0.32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPoinsettia(ctx, sx, sy, s, rot, p) {
+      const r = 10.5 * s * p;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(rot);
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.fillStyle = i % 2 === 0 ? "#c9184a" : "#9e0b2e";
+        ctx.beginPath();
+        ctx.ellipse(r * 0.72, 0, r * 0.72, r * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#ffd700";
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTreeFrame(now) {
+      const elapsed = (now - treeStartTime) / 1000;
+      const cw = treeCanvas.clientWidth || 520;
+      const ch = treeCanvas.clientHeight || 640;
+      const cx = cw / 2;
+      const cy = ch * 0.56;
+      const scale = Math.min(cw / 450, ch / 560);
+
+      treeCtx.clearRect(0, 0, cw, ch);
+
+      const buildProgress = Math.min(1, elapsed / 4.2);
+      const decorProgress = Math.max(0, Math.min(1, (elapsed - 3.6) / 3.4));
+
+      const rotY = elapsed * 0.2 + smoothX * 0.78;
+      const rotX = -0.1 + smoothY * 0.15;
+      const fov = 560;
+      const camDist = 560;
+
+      const gp = project3D(0, 212, 0, rotY, rotX, fov, camDist, cx, cy, scale);
+      treeCtx.save();
+      const sg = treeCtx.createRadialGradient(gp.sx, gp.sy, 10 * scale, gp.sx, gp.sy, 195 * scale);
+      sg.addColorStop(0, `rgba(2, 8, 18, ${0.68 * Math.min(1, buildProgress * 1.4)})`);
+      sg.addColorStop(0.55, `rgba(255, 200, 90, ${0.18 * decorProgress})`);
+      sg.addColorStop(1, "transparent");
+      treeCtx.fillStyle = sg;
+      treeCtx.beginPath();
+      treeCtx.ellipse(gp.sx, gp.sy, 195 * scale, 42 * scale, 0, 0, Math.PI * 2);
+      treeCtx.fill();
+      treeCtx.restore();
+
+      if (buildProgress > 0.03) {
+        const trunkTop = project3D(0, 140, 0, rotY, rotX, fov, camDist, cx, cy, scale);
+        const trunkBot = project3D(0, 210, 0, rotY, rotX, fov, camDist, cx, cy, scale);
+        const tw = 22 * trunkBot.p;
+        treeCtx.fillStyle = "#3e2211";
+        treeCtx.beginPath();
+        treeCtx.moveTo(trunkTop.sx - tw * 0.6, trunkTop.sy);
+        treeCtx.lineTo(trunkTop.sx + tw * 0.6, trunkTop.sy);
+        treeCtx.lineTo(trunkBot.sx + tw, trunkBot.sy);
+        treeCtx.lineTo(trunkBot.sx - tw, trunkBot.sy);
+        treeCtx.closePath();
+        treeCtx.fill();
+      }
+
+      const renderList = [];
+
+      treeFoliage.forEach((f) => {
+        const appear = Math.max(0, Math.min(1, (buildProgress - f.t * 0.85) / 0.16));
+        if (appear <= 0) return;
+        const sway = Math.sin(elapsed * 1.6 + f.swayPhase + f.t * 3) * (1.6 + f.sr * 3.2);
+        renderList.push({ ...f, proj: project3D(f.x + sway, f.y, f.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+      });
+
+      if (decorProgress > 0) {
+        treeRibbons.forEach((r) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - r.t * 0.5) / 0.28));
+          if (appear <= 0) return;
+          renderList.push({ ...r, proj: project3D(r.x, r.y, r.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treeBows.forEach((b) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - 0.12 - b.t * 0.4) / 0.28));
+          if (appear <= 0) return;
+          renderList.push({ ...b, proj: project3D(b.x, b.y, b.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treePoinsettias.forEach((pf) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - 0.16 - pf.t * 0.4) / 0.28));
+          if (appear <= 0) return;
+          renderList.push({ ...pf, proj: project3D(pf.x, pf.y, pf.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treeBaubles.forEach((b) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - 0.1 - b.t * 0.45) / 0.25));
+          if (appear <= 0) return;
+          renderList.push({ ...b, proj: project3D(b.x, b.y, b.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treePlaques.forEach((pl) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - 0.28) / 0.32));
+          if (appear <= 0) return;
+          renderList.push({ ...pl, proj: project3D(pl.x, pl.y, pl.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treeSnowflakes.forEach((sf) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - 0.2) / 0.3));
+          if (appear <= 0) return;
+          renderList.push({ ...sf, proj: project3D(sf.x, sf.y, sf.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+        treeLights.forEach((l) => {
+          const appear = Math.max(0, Math.min(1, (decorProgress - l.t * 0.65) / 0.32));
+          if (appear <= 0) return;
+          renderList.push({ ...l, proj: project3D(l.x, l.y, l.z, rotY, rotX, fov, camDist, cx, cy, scale), appear });
+        });
+      }
+
+      if (buildProgress > 0.2) {
+        const baseAppear = Math.min(1, (buildProgress - 0.2) / 0.35);
+        fencePosts.forEach((fp) => {
+          renderList.push({ ...fp, proj: project3D(fp.x, fp.y, fp.z, rotY, rotX, fov, camDist, cx, cy, scale), appear: baseAppear });
+        });
+        baseGifts.forEach((bg) => {
+          renderList.push({ ...bg, proj: project3D(bg.x, bg.y, bg.z, rotY, rotX, fov, camDist, cx, cy, scale), appear: baseAppear });
+        });
+      }
+
+      renderList.sort((a, b) => b.proj.depth - a.proj.depth);
+
+      for (let i = 0; i < renderList.length; i++) {
+        const item = renderList[i];
+        const { sx, sy, p, depth } = item.proj;
+
+        if (item.type === "foliage") {
+          const sz = item.size * p * item.appear;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear;
+          treeCtx.fillStyle = item.color;
+          treeCtx.beginPath();
+          treeCtx.ellipse(sx, sy, sz * 1.18, sz * 0.52, depth > 0 ? -0.14 : 0.14, 0, Math.PI * 2);
+          treeCtx.fill();
+          if (item.snowCap && depth < 90) {
+            treeCtx.fillStyle = `rgba(235, 246, 255, ${0.58 * item.appear})`;
+            treeCtx.beginPath();
+            treeCtx.ellipse(sx, sy - sz * 0.22, sz * 0.68, sz * 0.22, 0, 0, Math.PI * 2);
+            treeCtx.fill();
+          }
+          treeCtx.restore();
+        } else if (item.type === "ribbon") {
+          const rw = item.w * p * item.appear;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear * (depth > 40 ? 0.55 : 0.96);
+          treeCtx.fillStyle = "#c9184a";
+          treeCtx.strokeStyle = "#ffd700";
+          treeCtx.lineWidth = 1.6 * p;
+          treeCtx.beginPath();
+          treeCtx.ellipse(sx, sy, rw, rw * 0.48, 0.25, 0, Math.PI * 2);
+          treeCtx.fill();
+          treeCtx.stroke();
+          treeCtx.restore();
+        } else if (item.type === "bow") {
+          if (depth < 75) {
+            treeCtx.save();
+            treeCtx.globalAlpha = item.appear;
+            drawPlushBow(treeCtx, sx, sy, item.scale * item.appear, p);
+            treeCtx.restore();
+          }
+        } else if (item.type === "poinsettia") {
+          if (depth < 75) {
+            treeCtx.save();
+            treeCtx.globalAlpha = item.appear;
+            drawPoinsettia(treeCtx, sx, sy, item.scale * item.appear, item.rot, p);
+            treeCtx.restore();
+          }
+        } else if (item.type === "bauble") {
+          const r = item.radius * p * item.appear;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear * (depth > 60 ? 0.6 : 1);
+          const specX = sx - r * (0.34 - smoothX * 0.16);
+          const specY = sy - r * (0.34 - smoothY * 0.14);
+          const grad = treeCtx.createRadialGradient(specX, specY, r * 0.08, sx, sy, r);
+          if (item.isGold) {
+            grad.addColorStop(0, "#fff8d6");
+            grad.addColorStop(0.35, "#ffd700");
+            grad.addColorStop(1, "#7a5800");
+          } else {
+            grad.addColorStop(0, item.isMatte ? "#ff8fa3" : "#ffffff");
+            grad.addColorStop(0.32, "#d90429");
+            grad.addColorStop(1, "#4a0412");
+          }
+          treeCtx.fillStyle = grad;
+          treeCtx.beginPath();
+          treeCtx.arc(sx, sy, r, 0, Math.PI * 2);
+          treeCtx.fill();
+          treeCtx.fillStyle = "#ffd700";
+          treeCtx.fillRect(sx - r * 0.24, sy - r * 1.15, r * 0.48, r * 0.28);
+          treeCtx.restore();
+        } else if (item.type === "plaque") {
+          if (depth < 15) {
+            treeCtx.save();
+            treeCtx.globalAlpha = item.appear;
+            treeCtx.font = `700 ${Math.round(13 * p)}px 'Great Vibes', cursive`;
+            treeCtx.fillStyle = "#ffe680";
+            treeCtx.shadowColor = "rgba(0,0,0,0.85)";
+            treeCtx.shadowBlur = 6;
+            treeCtx.textAlign = "center";
+            treeCtx.fillText("Merry Christmas", sx, sy);
+            treeCtx.restore();
+          }
+        } else if (item.type === "snowflake") {
+          if (depth < 50) {
+            const twinkle = 0.55 + 0.45 * Math.sin(elapsed * 3.8 + item.phase);
+            treeCtx.save();
+            treeCtx.globalAlpha = item.appear * twinkle;
+            treeCtx.strokeStyle = "#f0f9ff";
+            treeCtx.lineWidth = 1.2 * p;
+            const sz = item.size * p;
+            for (let k = 0; k < 3; k++) {
+              const a = (k * Math.PI) / 3;
+              treeCtx.beginPath();
+              treeCtx.moveTo(sx - Math.cos(a) * sz, sy - Math.sin(a) * sz);
+              treeCtx.lineTo(sx + Math.cos(a) * sz, sy + Math.sin(a) * sz);
+              treeCtx.stroke();
+            }
+            treeCtx.restore();
+          }
+        } else if (item.type === "led") {
+          const twinkle = 0.45 + 0.55 * Math.sin(elapsed * item.speed + item.phase);
+          const isBack = depth > 12;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear * twinkle * (isBack ? 0.42 : 1);
+          treeCtx.fillStyle = item.color;
+          treeCtx.shadowColor = item.color;
+          treeCtx.shadowBlur = (isBack ? 14 : 10) * p;
+          treeCtx.beginPath();
+          treeCtx.arc(sx, sy, item.radius * p * (isBack ? 1.45 : 1), 0, Math.PI * 2);
+          treeCtx.fill();
+          treeCtx.restore();
+        } else if (item.type === "fence") {
+          const fw = 12 * p;
+          const fh = 32 * p;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear * (depth > 40 ? 0.72 : 1);
+          treeCtx.fillStyle = depth > 0 ? "#cbd5e1" : "#f8fafc";
+          treeCtx.beginPath();
+          treeCtx.moveTo(sx - fw / 2, sy);
+          treeCtx.lineTo(sx - fw / 2, sy - fh + 6 * p);
+          treeCtx.lineTo(sx, sy - fh);
+          treeCtx.lineTo(sx + fw / 2, sy - fh + 6 * p);
+          treeCtx.lineTo(sx + fw / 2, sy);
+          treeCtx.closePath();
+          treeCtx.fill();
+          treeCtx.restore();
+        } else if (item.type === "gift") {
+          const w = item.w * p;
+          const h = item.h * p;
+          treeCtx.save();
+          treeCtx.globalAlpha = item.appear;
+          treeCtx.fillStyle = item.c;
+          treeCtx.fillRect(sx - w / 2, sy - h, w, h);
+          treeCtx.fillStyle = item.r;
+          treeCtx.fillRect(sx - w * 0.11, sy - h, w * 0.22, h);
+          treeCtx.fillRect(sx - w / 2, sy - h * 0.56, w, h * 0.18);
+          treeCtx.restore();
+        }
+      }
+
+      if (elapsed < 4.5) {
+        const helixProgress = Math.min(1, elapsed / 4.0);
+        treeCtx.save();
+        treeCtx.strokeStyle = "rgba(255, 226, 118, 0.85)";
+        treeCtx.lineWidth = 3 * scale;
+        treeCtx.shadowColor = "#ffd700";
+        treeCtx.shadowBlur = 16;
+        treeCtx.beginPath();
+        const steps = Math.floor(helixProgress * 120);
+        for (let s = 0; s <= steps; s++) {
+          const t = s / 120;
+          const a = t * Math.PI * 2 * 6.5;
+          const r = Math.pow(1 - t, 0.86) * 184 + 8;
+          const hp = project3D(Math.cos(a) * r, 185 - t * 380, Math.sin(a) * r, rotY, rotX, fov, camDist, cx, cy, scale);
+          if (s === 0) treeCtx.moveTo(hp.sx, hp.sy);
+          else treeCtx.lineTo(hp.sx, hp.sy);
+        }
+        treeCtx.stroke();
+        treeCtx.restore();
+      }
+
+      const starProj = project3D(0, -206, 0, rotY, rotX, fov, camDist, cx, cy, scale);
+      const starAppear = Math.max(0, Math.min(1, (elapsed - 3.9) / 0.9));
+      drawRedPeakStar(treeCtx, starProj.sx, starProj.sy, starProj.p, elapsed, starAppear);
+
+      treeAnimId = requestAnimationFrame(drawTreeFrame);
+    }
+
+    /* ============================================================
+       STAGE 5: TYPEWRITER & CARD PRESENTATION
+       ============================================================ */
+    function startTypewriter(fullText) {
+      clearInterval(typeTimer);
+      cardText.textContent = "";
+      typingCursor.style.display = "inline-block";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        if (i < fullText.length) {
+          cardText.textContent += fullText.charAt(i);
+          i++;
+        } else {
+          clearInterval(typeTimer);
+        }
+      }, 34);
+    }
+
+    function clearTreeTimers() {
+      treeTimers.forEach((t) => clearTimeout(t));
+      treeTimers = [];
+    }
+
+    function startTreeAndCard(boxId) {
+      currentStage = "tree";
+      clearTreeTimers();
+      treeStage.classList.remove("split");
+      cardStage.classList.remove("show");
+      treeStage.classList.add("active");
+
+      cancelAnimationFrame(treeAnimId);
+      treeStartTime = performance.now();
+      treeAnimId = requestAnimationFrame(drawTreeFrame);
+
+      // From 7s onward: Tree glides left & Card fades in
+      treeTimers.push(
+        setTimeout(() => {
+          currentStage = "card";
+          treeStage.classList.add("split");
+
+          const msg = GIFT_MESSAGES[boxId];
+          cardHeadline.textContent = msg.headline(recipientName);
+          cardStage.classList.add("show");
+
+          // Hiện nút xem ảnh bí mật chỉ riêng cho Hộp 3
+          const photoLink = document.getElementById("box3-photo-link");
+          if (photoLink) {
+            photoLink.style.display = boxId === 3 ? "inline-flex" : "none";
+          }
+
+          startTypewriter(msg.body(recipientName));
+        }, 7000)
+      );
+    }
+
+    /* ============================================================
+       POPUP KHUNG ẢNH BÍ MẬT HỘP 3 (HIỆN NGAY TRÊN TRANG)
+       ============================================================ */
+    const photoModal = document.getElementById("photo-modal");
+    const photoFrame = document.getElementById("photo-frame");
+    const photoClose = document.getElementById("photo-close");
+    const box3PhotoBtn = document.getElementById("box3-photo-link");
+
+    if (box3PhotoBtn && photoModal) {
+      box3PhotoBtn.addEventListener("click", () => {
+        photoModal.classList.add("open");
+      });
+      photoClose.addEventListener("click", () => {
+        photoModal.classList.remove("open");
+      });
+      photoModal.addEventListener("click", (e) => {
+        if (e.target === photoModal) photoModal.classList.remove("open");
+      });
+      photoModal.addEventListener("mousemove", (e) => {
+        if (!photoModal.classList.contains("open")) return;
+        const rx = (e.clientY / window.innerHeight - 0.5) * -12;
+        const ry = (e.clientX / window.innerWidth - 0.5) * 12;
+        photoFrame.style.transform = `scale(1) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    }
+
+    /* ============================================================
+       "MỞ HỘP KHÁC" & REPLAY BUTTONS
+       ============================================================ */
+    openAnotherBtn.addEventListener("click", () => {
+      clearTreeTimers();
+      clearInterval(typeTimer);
+      cancelAnimationFrame(treeAnimId);
+      if (photoModal) photoModal.classList.remove("open");
+
+      cardStage.classList.remove("show");
+      treeStage.classList.remove("active", "split");
+
+      setTimeout(() => {
+        isUnboxing = false;
+        currentStage = "gifts";
+        giftSlots.forEach((slot) => {
+          slot.classList.remove("fade-away", "unboxing", "lid-pop", "dropping");
+          slot.classList.add("dropped", "idle");
+        });
+        giftsCaption.textContent = `chọn tiếp hộp khác đi ${recipientName} ơi`;
+        giftsStage.classList.add("active");
+        giftsCaption.classList.add("show");
+      }, 420);
+    });
+
+    replayBtn.addEventListener("click", () => {
+      clearTreeTimers();
+      clearInterval(typeTimer);
+      clearInterval(santaDustTimer);
+      cancelAnimationFrame(treeAnimId);
+      if (photoModal) photoModal.classList.remove("open");
+
+      cardStage.classList.remove("show");
+      treeStage.classList.remove("active", "split");
+      giftsStage.classList.remove("active");
+      giftsCaption.classList.remove("show");
+      santaFlyover.classList.remove("flying");
+      santaToast.classList.remove("show");
+
+      openedBoxes.clear();
+      isUnboxing = false;
+      currentStage = "entry";
+      giftSlots.forEach((slot) => {
+        slot.classList.remove("opened-badge", "dropped", "dropping", "idle", "fade-away", "unboxing", "lid-pop");
+      });
+
+      entryOverlay.classList.remove("hidden");
+      nameInput.value = "";
+      entryError.classList.remove("show");
+      setTimeout(() => nameInput.focus(), 400);
+    });
+  </script>
+</body>
+</html>
